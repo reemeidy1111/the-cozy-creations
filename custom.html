@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Orders | The Cozy Creations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✿ The Cozy Creations</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="custom.html">Custom Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="bag.html" class="bag-link">
+            🛍️ My Bag <span id="bag-count">0</span>
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="custom-hero">
+        <p>Dream it. Personalize it. Make it yours. ♡</p>
+        <h1>Your Ideas, Our Creations</h1>
+        <p>
+            Have something special in mind?
+            We'd love to bring your creative ideas to life!
+        </p>
+    </section>
+
+    <section class="custom-content">
+
+        <h2>How Custom Orders Work 🌷</h2>
+
+        <div class="custom-steps">
+
+            <div class="custom-card">
+                <span>💭</span>
+                <h3>1. Share Your Idea</h3>
+                <p>Tell us what you'd like to create.</p>
+            </div>
+
+            <div class="custom-card">
+                <span>🎨</span>
+                <h3>2. Choose Your Details</h3>
+                <p>Pick your colors, designs, and personalization.</p>
+            </div>
+
+            <div class="custom-card">
+                <span>🎁</span>
+                <h3>3. Receive Your Creation</h3>
+                <p>We'll discuss the details and arrange your order.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ORDER FORM -->
+
+    <section class="order-section">
+
+        <h2>Tell Us What You're Dreaming Of ♡</h2>
+
+        <p class="order-subtitle">
+            Fill in the details below and we'll get back to you!
+        </p>
+
+        <!-- SELECTED BAG ITEMS -->
+        <div class="selected-order-items">
+
+            <h3>Your Selected Items 🛍️</h3>
+
+            <div id="checkout-items">
+                <!-- JavaScript will display products here -->
+            </div>
+
+        </div>
+
+        <form action="https://formspree.io/f/xljnvgar"
+      method="POST">
+      <input type="hidden" id="order-items" name="Selected Items">
+
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="Name"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="Email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="product">What would you like?</label>
+
+                <select id="product" name="Product" required>
+                    <option value="">Choose a product</option>
+                    <option>Keychain</option>
+                    <option>Chain</option>
+                    <option>T-Shirt or Clothing</option>
+                    <option>Mug or Tumbler</option>
+                    <option>Tote Bag</option>
+                    <option>Wall Art</option>
+                    <option>Gift Box</option>
+                    <option>Phone Case</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="occasion">What's the occasion?</label>
+                <input type="text" id="occasion" name="Occasion"
+                       placeholder="Birthday, graduation, anniversary...">
+            </div>
+
+            <div class="form-group">
+                <label for="colors">Preferred Colors or Style</label>
+                <input type="text" id="colors" name="Colors"
+                       placeholder="Tell us your preferred colors">
+            </div>
+
+            <div class="form-group">
+                <label for="details">Tell Us About Your Idea</label>
+                <textarea id="details" name="Details" rows="5"
+                          placeholder="Describe your dream creation..."
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="order-button">
+                Send My Request ♡
+            </button>
+
+        </form>
+
+        <p class="order-note">
+            Have inspiration pictures? You can also send them
+            through our Instagram messages!
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>✿ The Cozy Creations</h3>
+    <p>Little things, made with lots of love ♡</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="custom.html">Custom Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 The Cozy Creations. All rights reserved.
+    </p>
+</footer>
+
+<script src="cart.js"></script>
+
+<script>
+
+    function displayCheckoutItems() {
+
+     let bag = getBag();
+
+document.getElementById("order-items").value =
+    bag.map(item => item.name + " × " + item.quantity).join(", ");
+
+
+        let checkoutItems = document.getElementById("checkout-items");
+
+        if (bag.length === 0) {
+
+            checkoutItems.innerHTML = `
+                <p>No products selected yet. You can still request a custom order!</p>
+            `;
+
+            return;
+        }
+
+        checkoutItems.innerHTML = "";
+
+        bag.forEach(item => {
+
+            let product = document.createElement("div");
+
+            product.className = "checkout-product";
+
+            let image = document.createElement("img");
+            image.src = item.image;
+            image.alt = item.name;
+
+            let description = document.createElement("p");
+            description.textContent = item.name + " × " + item.quantity;
+
+            product.appendChild(image);
+            product.appendChild(description);
+
+            checkoutItems.appendChild(product);
+
+        });
+
+    }
+
+    document.addEventListener("DOMContentLoaded", displayCheckoutItems);
+
+</script>
+
+</body>
+</html>

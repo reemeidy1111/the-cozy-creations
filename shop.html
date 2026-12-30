@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | The Cozy Creations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✿ The Cozy Creations</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="custom.html">Custom Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="bag.html" class="bag-link">
+            🛍️ My Bag <span id="bag-count">0</span>
+        </a>
+    </nav>
+</header>
+
+<main class="shop-page">
+
+    <section class="shop-heading">
+        <p>Made with love, just for you ♡</p>
+        <h1>Our Little Shop</h1>
+        <p>Explore our collection of personalized creations.</p>
+    </section>
+
+    <section class="product-section">
+
+        <h2>Our Products 🌷</h2>
+
+        <div class="shop-categories">
+            <a href="#keychains">Keychains</a>
+            <a href="#clothing">Clothing</a>
+            <a href="#mugs">Mugs</a>
+            <a href="#gift-boxes">Gift Boxes</a>
+            <a href="#wall-art">Wall Art</a>
+        </div>
+
+        <div class="product-container">
+
+            <!-- KEYCHAINS -->
+
+            <div class="product-card" id="keychains">
+                <div class="product-image">
+                    <img src="images/keychains/keychain1.jpeg" alt="Personalized keychain">
+                </div>
+                <h3>Personalized Keychains</h3>
+                <p>Cute little accessories made your way.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Keychain 1', 'images/keychains/keychain1.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/keychains/keychain2.jpeg" alt="Personalized keychain">
+                </div>
+                <h3>Personalized Keychains</h3>
+                <p>Little keepsakes made with love.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Keychain 2', 'images/keychains/keychain2.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/keychains/keychain3.jpeg" alt="Personalized keychain">
+                </div>
+                <h3>Personalized Keychains</h3>
+                <p>Make your everyday accessories special.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Keychain 3', 'images/keychains/keychain3.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+
+            <!-- CLOTHING -->
+
+            <div class="product-card" id="clothing">
+                <div class="product-image">
+                    <img src="images/clothing/clo1.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>Wear something made just for you.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 1', 'images/clothing/clo1.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/clothing/clo2.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>Your style, your creativity.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 2', 'images/clothing/clo2.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/clothing/clo3.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>Made to express your personality.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 3', 'images/clothing/clo3.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/clothing/clo4.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>A little creativity goes a long way.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 4', 'images/clothing/clo4.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/clothing/clo5.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>Personalized just the way you like.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 5', 'images/clothing/clo5.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/clothing/clo6.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>Something unique to wear and love.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 6', 'images/clothing/clo6.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/clothing/clo7.jpeg" alt="Custom clothing">
+                </div>
+                <h3>Custom Clothing</h3>
+                <p>Created with a personal touch.</p>
+                <button class="add-to-bag" onclick="addToBag('Custom Clothing 7', 'images/clothing/clo7.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+
+            <!-- MUGS -->
+
+            <div class="product-card" id="mugs">
+                <div class="product-image">
+                    <img src="images/mugs/mug1.jpeg" alt="Personalized mug">
+                </div>
+                <h3>Personalized Mugs</h3>
+                <p>Make every coffee break a little sweeter.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Mug 1', 'images/mugs/mug1.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/mugs/mug2.jpeg" alt="Personalized mug">
+                </div>
+                <h3>Personalized Mugs</h3>
+                <p>Your favorite designs, made personal.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Mug 2', 'images/mugs/mug2.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/mugs/mug3.jpeg" alt="Personalized mug">
+                </div>
+                <h3>Personalized Mugs</h3>
+                <p>A lovely gift for someone special.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Mug 3', 'images/mugs/mug3.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/mugs/mug4.jpeg" alt="Personalized mug">
+                </div>
+                <h3>Personalized Mugs</h3>
+                <p>Add a personal touch to your day.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Mug 4', 'images/mugs/mug4.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/mugs/mug5.jpeg" alt="Personalized mug">
+                </div>
+                <h3>Personalized Mugs</h3>
+                <p>Made to bring a smile.</p>
+                <button class="add-to-bag" onclick="addToBag('Personalized Mug 5', 'images/mugs/mug5.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+
+            <!-- GIFT BOXES -->
+
+            <div class="product-card" id="gift-boxes">
+                <div class="product-image">
+                    <img src="images/gift-boxes/gift1.jpeg" alt="Personalized gift box">
+                </div>
+                <h3>Gift Boxes</h3>
+                <p>Thoughtful surprises wrapped with love.</p>
+                <button class="add-to-bag" onclick="addToBag('Gift Box 1', 'images/gift-boxes/gift1.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/gift-boxes/gift2.jpeg" alt="Personalized gift box">
+                </div>
+                <h3>Gift Boxes</h3>
+                <p>Make every occasion extra special.</p>
+                <button class="add-to-bag" onclick="addToBag('Gift Box 2', 'images/gift-boxes/gift2.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/gift-boxes/gift3.jpeg" alt="Personalized gift box">
+                </div>
+                <h3>Gift Boxes</h3>
+                <p>A little box full of happiness.</p>
+                <button class="add-to-bag" onclick="addToBag('Gift Box 3', 'images/gift-boxes/gift3.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/gift-boxes/gift4.jpeg" alt="Personalized gift box">
+                </div>
+                <h3>Gift Boxes</h3>
+                <p>Beautifully prepared with care.</p>
+                <button class="add-to-bag" onclick="addToBag('Gift Box 4', 'images/gift-boxes/gift4.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+
+            <!-- WALL ART -->
+
+            <div class="product-card" id="wall-art">
+                <div class="product-image">
+                    <img src="images/wall-art/wall1.jpeg" alt="Personalized wall art">
+                </div>
+                <h3>Personalized Wall Art</h3>
+                <p>Make your space feel more like you.</p>
+                <button class="add-to-bag" onclick="addToBag('Wall Art 1', 'images/wall-art/wall1.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/wall-art/wall2.jpeg" alt="Personalized wall art">
+                </div>
+                <h3>Personalized Wall Art</h3>
+                <p>Memories and creativity on display.</p>
+                <button class="add-to-bag" onclick="addToBag('Wall Art 2', 'images/wall-art/wall2.jpeg')">
+                    Add to Bag ♡
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>✿ The Cozy Creations</h3>
+    <p>Little things, made with lots of love ♡</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="custom.html">Custom Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 The Cozy Creations. All rights reserved.
+    </p>
+</footer>
+
+<a href="https://www.instagram.com/thecozy.creations/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="floating-instagram">
+    ♡ Instagram
+</a>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

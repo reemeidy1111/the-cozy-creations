@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Bag | The Cozy Creations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✿ The Cozy Creations</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="custom.html">Custom Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="bag.html" class="bag-link">
+            🛍️ My Bag <span id="bag-count">0</span>
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="bag-hero">
+        <p>A little shopping never hurt ♡</p>
+        <h1>Your Shopping Bag 🛍️</h1>
+        <p>Your lovely finds are waiting for you!</p>
+    </section>
+
+    <section class="bag-section">
+
+        <div class="bag-content">
+
+            <!-- PRODUCTS WILL APPEAR HERE -->
+            <div class="bag-items" id="bag-items">
+
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <div class="bag-summary">
+
+                <h2>Order Summary ♡</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span id="summary-count">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="bag-subtotal">To be confirmed</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span>To be confirmed</span>
+                </div>
+
+                <hr>
+
+                <p class="summary-note">
+                    Final pricing and delivery details will be
+                    confirmed by our team.
+                </p>
+
+                <a href="custom.html" class="checkout-button">
+                    Continue to Order ♡
+                </a>
+
+                <a href="shop.html" class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <h3>✿ The Cozy Creations</h3>
+
+    <p>Little things, made with lots of love ♡</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="custom.html">Custom Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 The Cozy Creations. All rights reserved.
+    </p>
+
+</footer>
+
+<script src="cart.js"></script>
+
+<script>
+    // Display products in the shopping bag
+    function renderBag() {
+
+        let bag = getBag();
+
+        let bagItems = document.getElementById("bag-items");
+        let summaryCount = document.getElementById("summary-count");
+
+        bagItems.innerHTML = "";
+
+        let totalItems = 0;
+
+        bag.forEach((item, index) => {
+
+            totalItems += item.quantity;
+
+            let product = document.createElement("div");
+            product.className = "bag-product";
+
+            product.innerHTML = `
+                <img src="${item.image}" alt="${item.name}">
+
+                <div class="bag-product-info">
+                    <h3>${item.name}</h3>
+
+                    <div class="quantity-controls">
+                        <button onclick="changeQuantity(${index}, -1)">−</button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeQuantity(${index}, 1)">+</button>
+                    </div>
+
+                    <button class="remove-button" onclick="removeFromBag(${index})">
+                        Remove ♡
+                    </button>
+                </div>
+            `;
+
+            bagItems.appendChild(product);
+
+        });
+
+        if (bag.length === 0) {
+
+            bagItems.innerHTML = `
+                <div class="empty-bag">
+                    <span>🛍️</span>
+
+                    <h2>Your bag is feeling a little empty!</h2>
+
+                    <p>
+                        Looks like you haven't added anything yet.
+                        Let's find something lovely!
+                    </p>
+
+                    <a href="shop.html" class="bag-shop-button">
+                        Explore Our Shop ♡
+                    </a>
+                </div>
+            `;
+
+        }
+
+        summaryCount.textContent = totalItems;
+
+        updateBagCount();
+    }
+
+
+    // Increase or decrease quantity
+    function changeQuantity(index, amount) {
+
+        let bag = getBag();
+
+        bag[index].quantity += amount;
+
+        if (bag[index].quantity <= 0) {
+            bag.splice(index, 1);
+        }
+
+        saveBag(bag);
+        renderBag();
+    }
+
+
+    // Remove a product
+    function removeFromBag(index) {
+
+        let bag = getBag();
+
+        bag.splice(index, 1);
+
+        saveBag(bag);
+        renderBag();
+    }
+
+
+    // Display the bag when the page loads
+    document.addEventListener("DOMContentLoaded", renderBag);
+</script>
+
+</body>
+</html>
